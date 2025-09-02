@@ -1,374 +1,193 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BlueX – Strategic Consultancy</title>
-  <!-- Embed Montserrat font and full site styles directly in the page to avoid external CSS files -->
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap');
-
-    /*
-     * BlueX Website Stylesheet
-     *
-     * This stylesheet defines typography, colours and layouts for the BlueX website. It
-     * uses a harmonious palette derived from the company logos: a rich blue and a vibrant
-     * green, complemented by neutral off‑white backgrounds and dark text. The design is
-     * responsive and adapts to different screen sizes using flexible containers and
-     * media queries.
-     */
-
-    :root {
-      --primary-blue: #0065a9;
-      --primary-green: #2fa84d;
-      --dark-blue: #003f6a;
-      --light-bg: #f7f9fc;
-      --white: #ffffff;
-      --text-dark: #243b53;
-      --text-light: #546e7a;
-    }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    body {
-      font-family: 'Montserrat', Arial, sans-serif;
-      line-height: 1.6;
-      color: var(--text-dark);
-      background-color: var(--white);
-    }
-
-    .container {
-      width: 90%;
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 2rem 0;
-    }
-
-    /* Header */
-    .site-header {
-      background: var(--white);
-      border-bottom: 2px solid var(--light-bg);
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-    }
-    .site-header .container {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 1rem 0;
-    }
-    .logo img {
-      height: 60px;
-    }
-    .main-nav ul {
-      list-style: none;
-      display: flex;
-      gap: 1.5rem;
-    }
-    .main-nav a {
-      text-decoration: none;
-      color: var(--text-dark);
-      font-weight: 600;
-      transition: color 0.3s ease;
-    }
-    .main-nav a:hover {
-      color: var(--primary-green);
-    }
-
-    /* Hero */
-    .hero {
-      background: var(--light-bg);
-      padding: 4rem 0;
-    }
-    .hero-content {
-      display: flex;
-      flex-direction: column;
-      gap: 2rem;
-      align-items: center;
-      justify-content: center;
-    }
-    .hero-text {
-      max-width: 600px;
-      text-align: center;
-    }
-    .hero h1 {
-      font-size: 2.5rem;
-      color: var(--primary-blue);
-      margin-bottom: 1rem;
-    }
-    .hero p {
-      font-size: 1.1rem;
-      color: var(--text-light);
-      margin-bottom: 2rem;
-    }
-    .hero-graphic img {
-      max-width: 300px;
-      width: 100%;
-    }
-    .btn-primary {
-      background-color: var(--primary-green);
-      color: var(--white);
-      padding: 0.75rem 2rem;
-      border-radius: 4px;
-      text-decoration: none;
-      font-weight: 600;
-      transition: background-color 0.3s ease;
-    }
-    .btn-primary:hover {
-      background-color: var(--dark-blue);
-    }
-
-    /* Sections */
-    .section {
-      padding: 4rem 0;
-    }
-    .section.alt-bg {
-      background: var(--light-bg);
-    }
-    .section h2 {
-      font-size: 2rem;
-      color: var(--primary-blue);
-      margin-bottom: 1.5rem;
-      text-align: center;
-    }
-    .section p {
-      font-size: 1rem;
-      color: var(--text-light);
-      margin-bottom: 1rem;
-    }
-
-    /* Services */
-    .service-cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 1.5rem;
-      margin-top: 2rem;
-    }
-    .service-card {
-      background: var(--white);
-      border: 1px solid var(--light-bg);
-      padding: 2rem;
-      border-radius: 8px;
-      transition: box-shadow 0.3s ease, transform 0.3s ease;
-    }
-    .service-card:hover {
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-      transform: translateY(-5px);
-    }
-    .service-card h3 {
-      color: var(--primary-green);
-      font-size: 1.25rem;
-      margin-bottom: 0.5rem;
-    }
-    .service-card p {
-      color: var(--text-light);
-    }
-
-    /* Sectors */
-    .sector-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 1.5rem;
-      margin-top: 2rem;
-    }
-    .sector-item {
-      background: var(--white);
-      border: 1px solid var(--light-bg);
-      padding: 2rem;
-      border-radius: 8px;
-      transition: box-shadow 0.3s ease;
-    }
-    .sector-item:hover {
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-    }
-    .sector-item h3 {
-      color: var(--primary-blue);
-      font-size: 1.2rem;
-      margin-bottom: 0.5rem;
-    }
-    .sector-item p {
-      color: var(--text-light);
-    }
-
-    /* Initiatives */
-    .initiatives ul {
-      list-style: none;
-      margin-top: 1rem;
-    }
-    .initiatives li {
-      margin-bottom: 0.75rem;
-      font-size: 1rem;
-      color: var(--text-light);
-    }
-    .initiatives strong {
-      color: var(--primary-green);
-    }
-
-    /* Contact */
-    .contact-link {
-      color: var(--primary-blue);
-      font-weight: 600;
-      text-decoration: none;
-    }
-    .contact-link:hover {
-      text-decoration: underline;
-    }
-
-    /* Footer */
-    .site-footer {
-      background: var(--light-bg);
-      border-top: 2px solid var(--light-bg);
-      padding: 2rem 0;
-    }
-    .footer-content {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 1rem;
-    }
-    .footer-logo img {
-      max-width: 150px;
-    }
-    .site-footer p {
-      color: var(--text-light);
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bluechip Experience Limited • BlueX</title>
+<style>
+:root {
+  --primary-blue:#0065a0;
+  --primary-green:#2fa49d;
+  --white:#ffffff;
+  --text-dark:#243b53;
+  --text-light:#546e7a;
+}
+body {margin:0;font-family: Montserrat,Arial,sans-serif;color:var(--text-dark);line-height:1.5;}
+a {color: inherit;text-decoration:none;}
+header {background:var(--white);border-bottom:1px solid #eee;position:sticky;top:0;z-index:10;}
+header .container {display:flex;align-items:center;justify-content:space-between;max-width:1200px;margin:0 auto;padding:1rem;}
+nav ul{list-style:none;margin:0;padding:0;display:flex;gap:1.5rem;}
+nav a{color:var(--text-dark);font-weight:600;}
+nav a:hover{color:var(--primary-blue);}
+.button{display:inline-block;padding:0.6rem 1.2rem;border-radius:999px;background:var(--primary-blue);color:white;font-weight:600;}
+.section {max-width:1200px;margin:0 auto;padding:4rem 1rem;}
+.section h2 {font-size:2rem;font-weight:700;margin-top:0.5rem;}
+.section .cards {display:flex;flex-wrap:wrap;gap:1.5rem;}
+.card{flex:1 1 calc(33% - 1rem);background:white;border:1px solid #eee;border-radius:1rem;padding:1rem;box-shadow:0 2px 4px rgba(0,0,0,0.05);}
+.card h3{margin-top:0;font-size:1.25rem;font-weight:600;color:var(--primary-blue);}
+.card p{font-size:0.9rem;color:var(--text-light);}
+@media (max-width:768px){
+  .card{flex-basis:100%;}
+  nav ul{display:none;}
+}
+.footer{background:var(--primary-blue);color:white;padding:2rem;text-align:center;font-size:0.8rem;}
+.hero{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6rem 1rem;background:linear-gradient(180deg,var(--white),#f7fafc);}
+.hero h1{font-size:2.5rem;font-weight:700;color:var(--primary-blue);margin:1rem 0;}
+.hero p{max-width:600px;font-size:1.1rem;color:var(--text-light);}
+.palette{display:flex;gap:1rem;margin-top:1rem;}
+.palette div{flex:1;height:50px;border-radius:0.5rem;}
+.logo-grid{display:flex;flex-wrap:wrap;gap:2rem;justify-content:center;}
+.logo-grid img{max-height:120px;max-width:100%;object-fit:contain;}
+</style>
 </head>
 <body>
-  <header class="site-header">
-    <div class="container">
-      <div class="logo">
-        <img src="Blue X logo 3.jpg" alt="BlueX logo wordmark" />
-      </div>
-      <nav class="main-nav">
-        <ul>
-          <li><a href="#about">About</a></li>
-          <li><a href="#services">Services</a></li>
-          <li><a href="#sectors">Sectors</a></li>
-          <li><a href="#project">Flagship Project</a></li>
-          <li><a href="#initiatives">Initiatives</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-      </nav>
+<header>
+  <div class="container">
+    <div class="logo">
+      <img src="Blue X logo 2.jpg" alt="BlueX logo" style="height:40px;">
     </div>
-  </header>
-
-  <section class="hero">
-    <div class="container hero-content">
-      <div class="hero-text">
-        <h1>Empowering multi‑sector growth</h1>
-        <p>We guide businesses to thrive across energy, education, media, technology and real estate through strategic insight and innovative structures.</p>
-        <a href="#services" class="btn-primary">Explore Our Services</a>
-      </div>
-      <div class="hero-graphic">
-        <img src="Blue X logo 2.jpg" alt="BlueX arrows pattern" />
-      </div>
-    </div>
-  </section>
-
-  <section id="about" class="about section">
-    <div class="container">
-      <h2>About BlueX</h2>
-      <p>Bluechip Experience Limited (BlueX) is a multi‑sector strategic consultancy based in Nigeria. We combine deep legal expertise with strategic planning and operational insights to build robust structures for businesses. Our work spans sectors as diverse as energy, education, media, technology and real estate, helping organisations unlock sustainable growth and navigate complex regulatory landscapes.</p>
-    </div>
-  </section>
-
-  <section id="services" class="services section">
-    <div class="container">
-      <h2>Our Services</h2>
-      <div class="service-cards">
-        <div class="service-card">
-          <h3>Corporate Structuring & Strategy</h3>
-          <p>We design shareholding frameworks, governance models and operational structures aligned with your long‑term vision, ensuring clarity and stability for stakeholders.</p>
-        </div>
-        <div class="service-card">
-          <h3>Commercial Strategy & Contracts</h3>
-          <p>From platform monetisation to partnership agreements, we craft strategic contracts that protect your interests and maximise value across every deal.</p>
-        </div>
-        <div class="service-card">
-          <h3>Sector‑Specific Advisory</h3>
-          <p>Our cross‑industry expertise ensures tailored guidance for energy, education, media, technology and real estate clients, addressing regulatory and operational complexities.</p>
-        </div>
-        <div class="service-card">
-          <h3>Strategic Growth & Compliance</h3>
-          <p>We align your growth trajectory with robust compliance strategies, helping you scale sustainably while managing risk and maintaining regulatory integrity.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="sectors" class="sectors section alt-bg">
-    <div class="container">
-      <h2>Sectors We Serve</h2>
-      <div class="sector-grid">
-        <div class="sector-item">
-          <h3>Energy</h3>
-          <p>Strategic structuring and deal advisory for oil & gas and power projects, balancing financing, engineering and local content requirements.</p>
-        </div>
-        <div class="sector-item">
-          <h3>Education</h3>
-          <p>Policy design and financial innovation for schools and tutoring businesses, from HR guidelines to employee‑centric loan schemes.</p>
-        </div>
-        <div class="sector-item">
-          <h3>Media & Entertainment</h3>
-          <p>Legal frameworks and monetisation strategies for digital platforms connecting talent and audiences through engaging content.</p>
-        </div>
-        <div class="sector-item">
-          <h3>Technology & Talent</h3>
-          <p>Structuring accelerator programmes, university partnerships and employment pipelines that connect African talent to global tech opportunities.</p>
-        </div>
-        <div class="sector-item">
-          <h3>Real Estate & PropTech</h3>
-          <p>Fractional property marketplaces and investor structures enabling broad access to high‑income assets while promoting liquidity.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="project" class="project section">
-    <div class="container">
-      <h2>Flagship Project: EkoBuja</h2>
-      <p>EkoBuja is our pioneering proptech initiative that democratises real estate investment. The platform allows individuals to invest in high‑income bearing properties through fractional ownership, with three investor tiers — Ownership (Green), Platform & IP (Yellow) and Public Investors (Red). EkoBuja opens up previously inaccessible markets, providing liquidity and opportunity while aligning interests among all stakeholders.</p>
-    </div>
-  </section>
-
-  <section id="initiatives" class="initiatives section alt-bg">
-    <div class="container">
-      <h2>Other Initiatives</h2>
+    <nav>
       <ul>
-        <li><strong>Battery Supply:</strong> Structuring supplier partnerships to provide reliable wireless microphone batteries to churches.</li>
-        <li><strong>Banking Customer Experience:</strong> Designing virtual call centres and AI‑driven branch optimisation for banks.</li>
-        <li><strong>Construction & Project Advisory:</strong> Offering procurement and project oversight for high‑end real estate developments.</li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#expertise">Expertise</a></li>
+        <li><a href="#sectors">Sectors</a></li>
+        <li><a href="#flagship">Flagship</a></li>
+        <li><a href="#branding">Branding</a></li>
+        <li><a href="#initiatives">Initiatives</a></li>
+        <li><a href="#contact">Contact</a></li>
       </ul>
-    </div>
-  </section>
+    </nav>
+  </div>
+</header>
 
-  <section id="contact" class="contact section">
-    <div class="container">
-      <h2>Contact Us</h2>
-      <p>Ready to transform your organisation? Reach out to explore how our strategic consultancy can support your goals.</p>
-      <!-- Updated contact information -->
-      <p>
-        <a class="contact-link" href="mailto:infodesk@bcexl.com">infodesk@bcexl.com</a><br />
-        5, Curtis Adeniyi Jones Close, Surulere 100216, Lagos<br />
-        +2347011220009
-      </p>
-    </div>
-  </section>
+<section class="hero" id="top">
+  <h1>Empowering multi‑sector growth</h1>
+  <p>Harnessing technology and strategic insight to catalyze growth across energy, education, media, government, logistics and more.</p>
+  <a href="#contact" class="button">Get in Touch</a>
+</section>
 
-  <footer class="site-footer">
-    <div class="container footer-content">
-      <div class="footer-logo">
-        <img src="Blue X logo 2.jpg" alt="BlueX arrows logo" />
-      </div>
-      <p>&copy; 2025 Bluechip Experience Limited. All rights reserved.</p>
+<section class="section" id="services">
+  <h2>Services</h2>
+  <div class="cards">
+    <div class="card">
+      <h3>Data‑Driven Strategy & Growth</h3>
+      <p>We analyze market data and deliver strategies that fuel sustainable growth, increase revenues and manage risk.</p>
     </div>
-  </footer>
+    <div class="card">
+      <h3>Transformation & Reengineering</h3>
+      <p>From digital transformation to process reengineering, we help you innovate and evolve your operating models.</p>
+    </div>
+    <div class="card">
+      <h3>Compliance & Risk Management</h3>
+      <p>Navigate complex regulations with confidence through risk assessments and compliance frameworks tailored to your industry.</p>
+    </div>
+  </div>
+</section>
 
+<section class="section" id="expertise">
+  <h2>Expertise</h2>
+  <p style="text-align:center; max-width:600px;margin:0 auto;">Deep capability across branding, logistics and mobile devices—delivered with measurable outcomes.</p>
+  <div class="cards">
+    <div class="card">
+      <h3>Branding & Identity</h3>
+      <p>Craft distinctive brand systems and guidelines ensuring cohesive identity across all channels.</p>
+    </div>
+    <div class="card">
+      <h3>Logistics & Supply</h3>
+      <p>Optimise supply chains and logistics networks with data‑driven insights and operational efficiency.</p>
+    </div>
+    <div class="card">
+      <h3>Mobile Devices & Mobility</h3>
+      <p>Design, manage and deploy mobile solutions and field platforms to keep teams productive on the go.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="sectors">
+  <h2>Where we operate</h2>
+  <div class="cards">
+    <div class="card"><h3>Energy & Infrastructure</h3><p>Advisory with local context and global standards.</p></div>
+    <div class="card"><h3>Education & Workforce</h3><p>Transforming learning and workforce development.</p></div>
+    <div class="card"><h3>Media & Entertainment</h3><p>Enabling digital production and distribution.</p></div>
+    <div class="card"><h3>Technology & Platforms</h3><p>Building digital infrastructure and platforms.</p></div>
+    <div class="card"><h3>Real Estate & PropTech</h3><p>Innovating property investment and development.</p></div>
+    <div class="card"><h3>Government & NGOs</h3><p>Driving public sector and donor project success.</p></div>
+  </div>
+</section>
+
+<section class="section" id="flagship">
+  <h2>Flagship Project: EkoBuja</h2>
+  <p>EkoBuja is a marketplace for real‑estate investing that enables Nigerians to invest in high‑income‑bearing properties via shares—bringing liquidity, transparency and access to a historically illiquid asset class.</p>
+  <ul>
+    <li>Investor classes with clear rights and returns</li>
+    <li>End‑to‑end platform, onboarding and governance frameworks</li>
+    <li>Aligned to Nigerian regulations and global best practice</li>
+  </ul>
+  <a href="#contact" class="button">Discuss partnership</a>
+</section>
+
+<section class="section" id="branding">
+  <h2>Branding</h2>
+  <p>Our primary palette is Blue, Green and White. Across touchpoints we use <strong>BlueX</strong> as an alias for Bluechip Experience Limited.</p>
+  <div class="logo-grid">
+    <img src="Blue X logo 2.jpg" alt="BlueX primary logo">
+    <img src="Blue X logo 3.jpg" alt="BlueX logo variation">
+  </div>
+  <div class="palette">
+    <div style="background: var(--primary-blue);"></div>
+    <div style="background: var(--primary-green);"></div>
+    <div style="background: var(--white); border:1px solid #ddd;"></div>
+  </div>
+</section>
+
+<section class="section" id="initiatives">
+  <h2>Our Initiatives</h2>
+  <div class="cards">
+    <div class="card">
+      <h3>Leadership & PM Academy</h3>
+      <p>Short courses and in‑house sprints for executives and delivery teams.</p>
+    </div>
+    <div class="card">
+      <h3>BlueX Labs</h3>
+      <p>Research, insights and proof‑of‑concepts exploring finance, platforms and policy.</p>
+    </div>
+    <div class="card">
+      <h3>Sustainability & Governance</h3>
+      <p>Practical toolkits that raise the bar for ethics, risk and compliance.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="testimonials">
+  <h2>Trusted by leaders</h2>
+  <div class="cards">
+    <div class="card"><p>“BlueX brought clarity and disciplined execution. Their approach to governance and finance made our board comfortable to green‑light the programme.”<br><strong>Executive Sponsor, Nigeria</strong></p></div>
+    <div class="card"><p>“Their branding and mobile solutions elevated our products to new standards.”<br><strong>CEO, Emerging Tech Firm</strong></p></div>
+    <div class="card"><p>“The logistics optimisation delivered immediate cost savings and efficiency gains.”<br><strong>COO, Logistics Company</strong></p></div>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <h2>Local context, global standards</h2>
+  <p>Bluechip Experience Limited (also known as <strong>BlueX</strong>) is a strategy and delivery partner helping organisations design, finance and execute high‑impact programmes in Nigeria and across Africa. We combine deep sector knowledge with rigorous PMO and financial discipline.</p>
+  <ul>
+    <li>Independent, partner‑led, outcomes‑driven</li>
+    <li>Transparent engagement models and clear reporting</li>
+    <li>Networked with institutions, investors and operators</li>
+  </ul>
+</section>
+
+<section class="section" id="contact" style="background:var(--primary-blue);color:var(--white);">
+  <h2>Let’s talk about your next move</h2>
+  <p>Tell us about your objectives. We’ll propose a focused path to results and a clear way to measure value.</p>
+  <p>Email: <a href="mailto:infodesk@bcexl.com" style="color:var(--white);text-decoration:underline;">infodesk@bcexl.com</a></p>
+  <p>Phone: <a href="tel:+2347011220009" style="color:var(--white);text-decoration:underline;">+234 701 122 0009</a></p>
+  <p>Address: 5, Curtis Adeniyi Jones Close, Surulere 100216, Lagos, Nigeria</p>
+</section>
+
+<footer class="footer">
+  <p>© 2025 Bluechip Experience Limited • BlueX. All rights reserved.</p>
+</footer>
 </body>
 </html>
