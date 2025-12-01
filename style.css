@@ -1,252 +1,270 @@
-
 /*
  * BlueX Website Stylesheet
  *
- * This stylesheet defines typography, colours and layouts for the BlueX website. It
- * uses a harmonious palette derived from the company logos: a rich blue and a vibrant
- * green, complemented by neutral off‑white backgrounds and dark text. The design is
- * responsive and adapts to different screen sizes using flexible containers and
- * media queries.
+ * This CSS file defines the visual language for the BlueX website. It
+ * focuses on a clean, modern layout that is responsive across screen
+ * sizes. Colours are derived from the BlueX logo (a strong blue and
+ * vibrant green) to maintain brand continuity. Text is kept legible
+ * using a simple sans‑serif font, while generous whitespace ensures
+ * the content feels approachable. Components like cards, grids and
+ * navigation bars are reused on all pages for consistency.
  */
 
+/* CSS variables for easy theme adjustments */
 :root {
-  --primary-blue: #0065a9;
-  --primary-green: #2fa84d;
-  --dark-blue: #003f6a;
-  --light-bg: #f7f9fc;
-  --white: #ffffff;
-  --text-dark: #243b53;
-  --text-light: #546e7a;
+  --primary-color: #0077c8; /* deep blue inspired by the BlueX logo */
+  --accent-color: #00a86b; /* green accent to complement the blue */
+  --text-color: #333333;   /* dark grey for body text */
+  --light-bg: #f8f9fa;     /* very light background for sections */
+  --card-bg: #ffffff;      /* white cards */
+  --border-radius: 8px;
+  --transition-speed: 0.3s;
 }
 
 * {
+  box-sizing: border-box;
   margin: 0;
   padding: 0;
-  box-sizing: border-box;
 }
 
 body {
-  font-family: 'Montserrat', Arial, sans-serif;
+  font-family: 'Arial', sans-serif;
   line-height: 1.6;
-  color: var(--text-dark);
-  background-color: var(--white);
+  color: var(--text-color);
+  background-color: var(--light-bg);
 }
 
-.container {
-  width: 90%;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 2rem 0;
-}
-
-/* Header */
-.site-header {
-  background: var(--white);
-  border-bottom: 2px solid var(--light-bg);
+/* Header and navigation */
+header {
+  background-color: var(--card-bg);
+  padding: 20px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
   position: sticky;
   top: 0;
-  z-index: 1000;
-}
-.site-header .container {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 1rem 0;
-}
-.logo img {
-  height: 60px;
-}
-.main-nav ul {
-  list-style: none;
-  display: flex;
-  gap: 1.5rem;
-}
-.main-nav a {
-  text-decoration: none;
-  color: var(--text-dark);
-  font-weight: 600;
-  transition: color 0.3s ease;
-}
-.main-nav a:hover {
-  color: var(--primary-green);
+  z-index: 100;
 }
 
-/* Hero */
-.hero {
-  background: var(--light-bg);
-  padding: 4rem 0;
-}
-.hero-content {
+.header-container {
+  max-width: 1200px;
+  margin: 0 auto;
   display: flex;
-  flex-direction: column;
-  gap: 2rem;
+  justify-content: space-between;
   align-items: center;
-  justify-content: center;
 }
-.hero-text {
-  max-width: 600px;
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--primary-color);
+  text-decoration: none;
+}
+
+/* emphasise the X in the logo with the accent colour */
+.logo span {
+  color: var(--accent-color);
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+
+nav a {
+  text-decoration: none;
+  font-weight: 600;
+  color: var(--text-color);
+  transition: color var(--transition-speed);
+}
+
+nav a:hover {
+  color: var(--primary-color);
+}
+
+/* Active navigation link styling */
+nav a.active {
+  color: var(--primary-color);
+  border-bottom: 2px solid var(--primary-color);
+}
+
+/* Main content container */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+/* Hero section styling */
+.hero {
+  background-image: url('../assets/hero.png');
+  background-size: cover;
+  background-position: center;
+  color: #ffffff;
   text-align: center;
+  padding: 100px 20px;
 }
+
 .hero h1 {
   font-size: 2.5rem;
-  color: var(--primary-blue);
-  margin-bottom: 1rem;
+  margin-bottom: 20px;
 }
+
 .hero p {
-  font-size: 1.1rem;
-  color: var(--text-light);
-  margin-bottom: 2rem;
+  font-size: 1.2rem;
+  max-width: 700px;
+  margin: 0 auto 30px auto;
 }
-.hero-graphic img {
-  max-width: 300px;
-  width: 100%;
-}
-.btn-primary {
-  background-color: var(--primary-green);
-  color: var(--white);
-  padding: 0.75rem 2rem;
-  border-radius: 4px;
+
+.hero .cta-btn {
+  display: inline-block;
+  background-color: var(--accent-color);
+  color: #ffffff;
+  padding: 12px 24px;
+  border-radius: var(--border-radius);
   text-decoration: none;
   font-weight: 600;
-  transition: background-color 0.3s ease;
-}
-.btn-primary:hover {
-  background-color: var(--dark-blue);
+  transition: background-color var(--transition-speed);
 }
 
-/* Sections */
-.section {
-  padding: 4rem 0;
-}
-.section.alt-bg {
-  background: var(--light-bg);
-}
-.section h2 {
-  font-size: 2rem;
-  color: var(--primary-blue);
-  margin-bottom: 1.5rem;
-  text-align: center;
-}
-.section p {
-  font-size: 1rem;
-  color: var(--text-light);
-  margin-bottom: 1rem;
+.hero .cta-btn:hover {
+  background-color: #008d5d;
 }
 
-/* Services */
-.service-cards {
+/* Section headings */
+h2 {
+  font-size: 1.8rem;
+  margin-bottom: 20px;
+  color: var(--primary-color);
+}
+
+h3 {
+  font-size: 1.3rem;
+  margin-bottom: 10px;
+  color: var(--primary-color);
+}
+
+/* Card component */
+.card {
+  background-color: var(--card-bg);
+  border-radius: var(--border-radius);
+  padding: 20px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  transition: transform var(--transition-speed), box-shadow var(--transition-speed);
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Grid layout */
+.grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 1.5rem;
-  margin-top: 2rem;
-}
-.service-card {
-  background: var(--white);
-  border: 1px solid var(--light-bg);
-  padding: 2rem;
-  border-radius: 8px;
-  transition: box-shadow 0.3s ease, transform 0.3s ease;
-}
-.service-card:hover {
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-  transform: translateY(-5px);
-}
-.service-card h3 {
-  color: var(--primary-green);
-  font-size: 1.25rem;
-  margin-bottom: 0.5rem;
-}
-.service-card p {
-  color: var(--text-light);
+  gap: 20px;
 }
 
-/* Sectors */
-.sector-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 1.5rem;
-  margin-top: 2rem;
+/* Testimonials styles */
+.testimonial {
+  font-style: italic;
 }
-.sector-item {
-  background: var(--white);
-  border: 1px solid var(--light-bg);
-  padding: 2rem;
-  border-radius: 8px;
-  transition: box-shadow 0.3s ease;
+
+.testimonial cite {
+  display: block;
+  margin-top: 10px;
+  font-weight: 700;
+  font-style: normal;
+  color: var(--text-color);
 }
-.sector-item:hover {
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-}
-.sector-item h3 {
-  color: var(--primary-blue);
+
+/* Team avatars */
+.avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background-color: var(--light-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  color: var(--primary-color);
+  margin: 0 auto 10px auto;
   font-size: 1.2rem;
-  margin-bottom: 0.5rem;
-}
-.sector-item p {
-  color: var(--text-light);
 }
 
-/* Initiatives */
-.initiatives ul {
-  list-style: none;
-  margin-top: 1rem;
+/* Form styles */
+form {
+  max-width: 600px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
 }
-.initiatives li {
-  margin-bottom: 0.75rem;
+
+form input,
+form textarea {
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: var(--border-radius);
   font-size: 1rem;
-  color: var(--text-light);
-}
-.initiatives strong {
-  color: var(--primary-green);
+  width: 100%;
 }
 
-/* Contact */
-.contact-link {
-  color: var(--primary-blue);
-  text-decoration: none;
-  font-weight: 600;
+form textarea {
+  min-height: 120px;
+  resize: vertical;
 }
-.contact-link:hover {
+
+form button {
+  background-color: var(--primary-color);
+  color: #fff;
+  border: none;
+  padding: 12px;
+  border-radius: var(--border-radius);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--transition-speed);
+}
+
+form button:hover {
+  background-color: #005f99;
+}
+
+/* Footer styles */
+footer {
+  background-color: var(--card-bg);
+  padding: 20px;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--text-color);
+  border-top: 1px solid #eaeaea;
+}
+
+footer p {
+  margin-bottom: 5px;
+}
+
+footer a {
+  color: var(--primary-color);
+  text-decoration: none;
+  margin: 0 5px;
+}
+
+footer a:hover {
   text-decoration: underline;
 }
 
-/* Footer */
-.site-footer {
-  background: var(--dark-blue);
-  color: var(--white);
-  padding: 2rem 0;
-}
-.site-footer .footer-content {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: 1rem;
-}
-.footer-logo img {
-  height: 80px;
-}
-
-/* Responsive adjustments */
-@media (min-width: 768px) {
-  .hero-content {
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-  }
-  .hero-text {
-    text-align: left;
-  }
+/* Responsive tweaks */
+@media (max-width: 768px) {
   .hero h1 {
-    font-size: 3rem;
+    font-size: 2rem;
   }
   .hero p {
-    font-size: 1.25rem;
+    font-size: 1rem;
   }
-}
-
-@media (max-width: 600px) {
-  .main-nav ul {
-    display: none;
+  nav ul {
+    flex-wrap: wrap;
+    gap: 10px;
   }
 }
